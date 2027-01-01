@@ -1,0 +1,12 @@
+# The database of the tests.
+name: winslow-django
+services:
+  postgres:
+    image: postgres:17.6-alpine
+    ports: ["127.0.0.1:5499:5432"]
+    environment: {POSTGRES_USER: winslow, POSTGRES_PASSWORD: winslow, POSTGRES_DB: winslow}
+    tmpfs: ["/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U winslow -h 127.0.0.1"]
+      interval: 1s
+      retries: 30

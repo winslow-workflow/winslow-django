@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags:
+      # A pre-release version goes to TestPyPI, every other one to PyPI.
+      - v*
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    outputs:
+      prerelease: ${{ steps.classify.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - name: Check that the tag is the version of the package
+        run: test "${GITHUB_REF_NAME#v}" = "$(uv version --short)"
+      - run: docker compose up -d --wait
+      - run: uv run --locked pytest -q
+      - run: uv build --no-sources
+      # Migrations are easy to lose in a build, so the check uses the wheel.
+      - name: Create the tables from the wheel
+        run: |
+          uv pip install --no-deps --reinstall-package winslow-django dist/*.whl
+          uv run --no-sync python -c "import winslow_django as w; assert 'site-packages' in w.__file__, w.__file__"
+          DJANGO_SETTINGS_MODULE=tests.settings uv run --no-sync python -m django migrate winslow
+      - name: Classify the tag version
+        id: classify
+        run: |
+          PRE=$(uv run --with packaging --no-project python -c \
+            "from packaging.version import Version; print('true' if Version('${GITHUB_REF_NAME#v}').is_prerelease else 'false')")
+          echo "prerelease=${PRE}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    if: needs.build.outputs.prerelease == 'false'
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v3
+      - run: uv publish --trusted-publishing always
+
+  testpypi:
+    name: Publish to TestPyPI
+    needs: build
+    if: needs.build.outputs.prerelease == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: test-release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v3
+      - run: uv publish --publish-url https://test.pypi.org/legacy/ --trusted-publishing always
