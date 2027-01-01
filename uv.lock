@@ -321,8 +321,8 @@ wheels = [
 
 [[package]]
 name = "winslow"
-version = "0.17.0rc1"
-source = { registry = "https://test.pypi.org/simple/" }
+version = "0.17.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "blinker" },
     { name = "networkx" },
@@ -330,14 +330,14 @@ dependencies = [
     { name = "pyyaml" },
     { name = "tomli-w" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/0e/15/354a2b9aa475f4aacb0b51d1d6732fbeb18a3bd9b07551ce1ffea9e2b24f/winslow-0.17.0rc1.tar.gz", hash = "sha256:69f5290fe56e0391914d09f47a40a6e0765c1a08c535f5618bdbba6603e25b36", size = 476780, upload-time = "2026-12-31T15:14:10.636Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/06/65/64582f9767850ab0079340c3d1a25671a15e73bc6c6d242144b2e575bb2b/winslow-0.17.0.tar.gz", hash = "sha256:c0f9f563c26c8dbcbd89b77922e79e80eef063c0f8ea8270c8e245a000c3b907", size = 476957, upload-time = "2027-01-01T09:45:49.6Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/d8/dd/ed25a13f762a84adc25d2a8070eb6f9ceb8b58f8757d46073f5308df4e41/winslow-0.17.0rc1-py3-none-any.whl", hash = "sha256:d6f35e6eae5ea96937b865f7a04b8ffd442150984bdea528aa7dc5a4e152829a", size = 557412, upload-time = "2026-12-31T15:14:09.051Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/8d/f48f66353c2b1f8c2f5b8aa1490c9b2e14e9b8ab2227deaf1739977e32c7/winslow-0.17.0-py3-none-any.whl", hash = "sha256:e12b08f7011021fdd336f8b3eaae39bc4c1641047a957733230f42b19d257779", size = 557538, upload-time = "2027-01-01T09:45:48.2Z" },
 ]
 
 [[package]]
 name = "winslow-django"
-version = "0.1.0rc1"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "django" },
@@ -357,7 +357,7 @@ dev = [
 requires-dist = [
     { name = "django", specifier = ">=5.2" },
     { name = "psycopg", specifier = ">=3.2" },
-    { name = "winslow", specifier = ">=0.17.0rc1", index = "https://test.pypi.org/simple/" },
+    { name = "winslow", specifier = ">=0.17.0" },
 ]
 
 [package.metadata.requires-dev]

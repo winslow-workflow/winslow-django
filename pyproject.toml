@@ -1,6 +1,6 @@
 [project]
 name = "winslow-django"
-version = "0.1.0rc1"
+version = "0.1.0"
 description = "Winslow sessions, batches and task results in Postgres, through the Django ORM"
 readme = "README.md"
 license = "MIT"
@@ -19,7 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
-dependencies = ["winslow>=0.17.0rc1", "django>=5.2", "psycopg>=3.2"]
+dependencies = ["winslow>=0.17.0", "django>=5.2", "psycopg>=3.2"]
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.14.0"]
@@ -32,15 +32,6 @@ dev = ["ruff>=0.9.0", "pytest>=8.3.3", "pytest-django>=4.11", "psycopg[binary]>=
 Homepage = "https://winslow-workflow.org"
 Repository = "https://github.com/winslow-workflow/winslow-django"
 Issues = "https://github.com/winslow-workflow/winslow-django/issues"
-
-# The release candidate of winslow is on TestPyPI only.
-[[tool.uv.index]]
-name = "testpypi"
-url = "https://test.pypi.org/simple/"
-explicit = true
-
-[tool.uv.sources]
-winslow = { index = "testpypi" }
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
